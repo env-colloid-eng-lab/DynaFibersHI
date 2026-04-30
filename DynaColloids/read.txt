@@ -1,0 +1,21 @@
+Author: Lucas H P Cunha
+Date: Jan 2024
+
+Description:
+This is a Brownian Dynamics code to simulate the dynamics of rods and fibers.
+
+Problems:
+The problems that can be attacked in this version are the sedimentation of semi-dilute suspension of fibers/rods and the shear of the system. 
+
+Hydrodynamic Interactions:
+The hydrodynamic interactions are taken into account using the Rotne-Prager mobility tensor for force-translation coupling, i.e., no torque-rotation is taken into account. Also, no short-range interactions as lubrication forces are taken into account. The rods/fibers are discretized in a bead-springs fashion where the beads are effectively Stokeslets. The range of the hydrodynamic interactions obeys a cut-off determined as an in put to the simulation. See optimization, cut-off.
+
+Forces and interactions:
+ - Elasticity is guaranteed by Hookean-like springs regarding the separation between each pair of filament-neighboring beads (stretching stiffness) and the angle between each of three filament-neighboring beads for bending stiffness. 
+ - Non-penetration is guaranteed by a linear penalty to the interpenetration between any two beads. We only check for neighboring beads defined by a pre-determined cut-off distance. See optimization, cut-off.
+
+Boxes:
+Our simulation domain is subdivided into boxes to facilitate/optimize the process of particle neighboring. Once we account for long-range hydrodynamic interactions, the box size is half the cut-off for hydrodynamic interactions. We also have small boxes to chick for short-range interactions which are updated more often than the long-range ones. 
+
+Optimization:
+Cut-off: the cut-off method is 

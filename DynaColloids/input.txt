@@ -1,0 +1,39 @@
+&system_size 
+Lx = 6.000000e+01        ! ----> box size in x 
+Ly = 6.000000e+01        ! ----> box size in y 
+Lz = 6.000000e+01        ! ----> box size in z 
+nrods = 10   	! ---> number of rods in the system 
+bprod = 10  	! ---> number of beads per rod 
+/ 
+
+&box_structure 
+box_size=5.0d0   ! size of the boxes 
+r_ngb=3.50d0     ! distance to be a neighbor 
+Hr_ngb=2.000000e+01        ! distance to be a HI neighbor 
+nbg_updt=10      ! iterations to update boxes and ngb 
+Hnbg_updt=10     ! iterations to update ngb for HI 
+/ 
+
+&rods_paramaters 
+ks = 2.485340e+03 	! ---> stretching modulus 
+kb = 1.242670e+04 	! ---> bending modulus 
+kc = 2.485340e+03  	! ---> stiffness modulus 
+g = 0.0d0 	! ---> gravity force 
+temp = 1.0d0 	! ---> temperature 
+aligned = .true. 
+hydrodynamic = .true. 
+BD_method = 1 	! ---> 1 = Geyer, 2009 (doi.org/10.1063/1.3089668), 2 = not obey TFT 
+shear = .true. 	! ---> turn shear flow on and off 
+jeffery = .false. 	! ---> turn Jeffery orbits on and offturn shear flow on and off 
+gamma = 1.000000e+00 	! ---> gamma dot 
+/ 
+
+&simulation_parameters 
+t_end = 5.000000e+03 	! ---> simulation duration 
+dt = 1.609438e-04	! ---> time step 
+plt_freq = 10 		! ---> save particle configurations every N steps 
+dump = 10		! ---> frequency to write on the output file (stresses, orientation, ...) 
+seed_in = -1		! ---> Fotran seed. If -1, generated automatically 
+ori_sample = .false. 	! ---> a sample of rods orientation is used to initiate the simulation 
+/ 
+
