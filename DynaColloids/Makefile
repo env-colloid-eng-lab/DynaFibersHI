@@ -1,38 +1,73 @@
-# Compiler choice
+# =========================
+# Compiler
+# =========================
 FC = gfortran
 
-# Compiler flags
-FFLAGS = -Wall -O3 -floop-nest-optimize
-#FFLAGS = -Wall -fbacktrace -fcheck=all
-
-# Source files directory
+# =========================
+# Directories
+# =========================
 SRC_DIR = src
-
-# Object files directory
 OBJ_DIR = obj
+MOD_DIR = mod
 
-# Executable name
+# =========================
+# Target
+# =========================
 TARGET = DynaColloids.exe
 
-# List of source files
-SRCS = $(wildcard $(SRC_DIR)/*.f90)
+# =========================
+# Flags (performance tuned)
+# =========================
+FFLAGS = -O3 -march=native -funroll-loops -flto -fopenmp -J$(MOD_DIR)
 
-# List of object files (automatically generated from source files)
-OBJS = $(patsubst $(SRC_DIR)/%.f90, $(OBJ_DIR)/%.o, $(SRCS))
+# Debug option (uncomment when needed)
+# FFLAGS = -g -Wall -fcheck=all -fbacktrace -J$(MOD_DIR)
 
-# Main target
+# =========================
+# Source & Objects
+# =========================
+SRCS = \
+	src/global_mod.f90 \
+	src/periodic_mod.f90 \
+	src/forces_mod.f90 \
+	src/routine_mod.f90 \
+	src/ngbbox_mod.f90 \
+	src/hydrodynamic_mod.f90 \
+	src/math_mod.f90 \
+	src/pos_processing.f90 \
+	src/set_mod.f90 \
+	src/main.f90
+OBJS = $(patsubst $(SRC_DIR)/%.f90,$(OBJ_DIR)/%.o,$(SRCS))
+
+# =========================
+# Default target
+# =========================
+all: $(TARGET)
+
+# =========================
+# Linking
+# =========================
 $(TARGET): $(OBJS)
 	$(FC) $(FFLAGS) -o $@ $^
 
-# Rule for generating object files
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.f90 | $(OBJ_DIR)
-	$(FC) $(FFLAGS) -c -o $@ $<
+# =========================
+# Compilation rule
+# =========================
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.f90 | $(OBJ_DIR) $(MOD_DIR)
+	$(FC) $(FFLAGS) -c $< -o $@
 
-# Create the object directory if it doesn't exist
+# =========================
+# Create directories
+# =========================
 $(OBJ_DIR):
 	mkdir -p $(OBJ_DIR)
 
-# Clean target
+$(MOD_DIR):
+	mkdir -p $(MOD_DIR)
+
+# =========================
+# Clean
+# =========================
 .PHONY: clean
 clean:
-	rm -f $(OBJ_DIR)/*.o $(TARGET)
+	rm -rf $(OBJ_DIR) $(MOD_DIR) $(TARGET)
