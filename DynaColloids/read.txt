@@ -17,5 +17,3 @@ Forces and interactions:
 Boxes:
 Our simulation domain is subdivided into boxes to facilitate/optimize the process of particle neighboring. Once we account for long-range hydrodynamic interactions, the box size is half the cut-off for hydrodynamic interactions. We also have small boxes to chick for short-range interactions which are updated more often than the long-range ones. 
 
-Optimization:
-Cut-off: the cut-off method is 
