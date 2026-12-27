@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+
+# Raw outputs belong in the fresh run directory, separate from reference tables.
+runs/
+*.f32
+*.log
+*.bin
+*.tsv
+results/*.txt
+results/after1000.csv
+results/split.csv
+panels/results/intervals.csv
+panels/results/orientation.npz
+panels/results/replicas.csv
+timestep/results/history.csv
+timestep/results/validation.csv
+timestep/results/replicas.csv

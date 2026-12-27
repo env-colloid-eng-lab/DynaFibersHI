@@ -29,6 +29,9 @@ subroutine mobility_matrix()
     ! + compute the mobility matrix based on the Rotne-Prager-Yamakawa tensor for each pair of beads in the system, including the self-mobility
     do i=1,np ! loop over beads
         do j=1,np ! loop over beads
+            if (.not. interrod_hi) then
+                if (connect(i,1) /= connect(j,1)) cycle
+            end if
             if(i .eq. j)then ! if the two beads are the same, we compute the self-mobility based on Stokes' law
                 Mob(i,j,1:3,1:3) = rId6pi ! self-mobility based on Stokes' law
             else

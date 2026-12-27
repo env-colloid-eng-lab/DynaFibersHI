@@ -12,13 +12,14 @@ implicit none
 ! + INPUT DATA
 namelist /system_size/ Lx, Ly, Lz, nrods, bprod
 namelist /box_structure/ box_size, r_ngb, Hr_ngb, nbg_updt, Hnbg_updt
-namelist /rods_paramaters/ ks, kb, kc, g, temp, aligned, hydrodynamic, BD_method, shear, gamma, jeffery
+namelist /rods_paramaters/ ks, kb, kc, g, temp, aligned, hydrodynamic, interrod_hi, BD_method, shear, gamma, jeffery
 namelist /simulation_parameters/ t_end, dt, plt_freq, dump, seed_in, ori_sample
 ! + READ INOUT FILE
 write(in_file,"(A)")'input.txt'             !file name
 open(unit=210, file=in_file, status='old')  !open file
 read(210,nml=system_size)                   !read system size
 read(210,nml=box_structure)                 !read box structure
+interrod_hi = .true.                        ! default for existing input files
 read(210,nml=rods_paramaters)               !read rods parameters
 read(210,nml=simulation_parameters)         !read simulation parameters
 close(unit=210)                             !close file

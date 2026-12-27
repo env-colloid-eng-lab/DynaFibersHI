@@ -1,0 +1,5 @@
+# Runtime and plotting. Re-reading a PDF is optional (see panels/paper*.md).
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.8

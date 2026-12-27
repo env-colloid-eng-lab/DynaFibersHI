@@ -21,6 +21,7 @@ real*8 :: g ! gravity force
 real*8 :: temp ! temperature of the system
 logical :: aligned ! flag to set the initial configuration of the rods aligned with the x axis, or randomly oriented
 logical :: hydrodynamic ! flag to turn hydrodynamic interactions on or off
+logical :: interrod_hi = .true. ! include hydrodynamic coupling between different rods
 integer :: BD_method ! flag to choose the method to compute Brownian motion with HI; 1 for the method of TIHAMER GEYER; UWE WINTER -> 2009 JoCP doi.org/10.1063/1.3089668, and 0 for a simple Brownian motion not obeying FDT with HI
 logical :: shear ! flag to turn shear on or off
 logical :: jeffery ! flag to turn Jeffery orbit correction on or off
