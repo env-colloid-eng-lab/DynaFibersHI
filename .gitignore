@@ -1,0 +1,8 @@
+# Build products and simulation output from local runs
+/DynaColloids/obj/
+/DynaColloids/mod/
+/DynaColloids/DynaColloids.exe
+*.mod
+*.o
+*.ovt
+case-*/

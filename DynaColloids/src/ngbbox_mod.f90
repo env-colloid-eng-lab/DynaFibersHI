@@ -125,6 +125,9 @@ subroutine ngb_rods()
     
     !Creating neighboring rods list
     rodngb = 0
+    ! hydro_ngb_list adds all same-rod pairs independently of this list.
+    ! The short-range contact list is separate.
+    if (.not. interrod_hi) return
 
     do ni=1,nrods
         xi  = rodx(ni,:)
